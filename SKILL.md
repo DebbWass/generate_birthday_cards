@@ -1,6 +1,6 @@
 ---
 name: generate-birthday-cards
-description: Turn a one-line request into printable, individually designed greeting cards as an A4 PDF — birthday cards above all, and equally holiday, thank-you, get-well, new-baby, teacher-farewell or congratulation cards. Writes each greeting in whatever language is asked for (Hebrew, English, Arabic, Russian, Spanish, French and others), with correct direction, fonts and gender agreement, and infers age, tone and closeness from context instead of interrogating the user. Use this whenever someone wants a greeting or card written and laid out to print — "ברכה ליום הולדת", "2 ברכות לגלי בת 4", "כרטיס ברכה להדפסה", "make a birthday card for my niece", "print two cards from Noa and Tamar" — including when they only say "write a birthday greeting" without mentioning printing, since a ready-to-print card is what they actually want.
+description: Turn a one-line request into printable, individually designed greeting cards as an A4 PDF — birthday cards above all, and equally holiday, thank-you, get-well, new-baby, teacher-farewell or congratulation cards. Writes each greeting in whatever language is asked for (Hebrew, English, Arabic, Russian, Spanish, French and others), with correct direction, fonts and gender agreement, and infers age, tone and closeness from context instead of interrogating the user. Use this whenever someone wants a greeting or card written and laid out to print — "ברכה ליום הולדת", "2 ברכות לשירה בת 4", "כרטיס ברכה להדפסה", "make a birthday card for my niece", "print two cards from Dana and Yaeli" — including when they only say "write a birthday greeting" without mentioning printing, since a ready-to-print card is what they actually want.
 ---
 
 # Printable greeting cards
@@ -21,8 +21,8 @@ Extract whatever is present, and infer the rest:
 - the **language** for the greeting
 - any design or print wishes
 
-Example: *"2 ברכות לגלי בת 4, מגבע ומאופיר. הן חברות מהצהרון, לא חברות הכי טובות."* → two cards,
-Hebrew, a 4-year-old girl named Gali, signed separately by Geva and Ofir, friendly-but-not-intimate
+Example: *"2 ברכות לשירה בת 4, ממאיה ומרוני. הן חברות מהצהרון, לא חברות הכי טובות."* → two cards,
+Hebrew, a 4-year-old girl named Shira, signed separately by Maya and Roni, friendly-but-not-intimate
 warmth, one A4 sheet with two cards.
 
 **Defaults when nothing is said:** birthday; age-appropriate wording; the language of the request;
@@ -74,12 +74,12 @@ text does. Two motifs per card, in corners, with the middle left open: white spa
 card look designed rather than crowded.
 
 Put the file in the user's working directory (or their stated output folder), named for the
-occasion — e.g. `cards_gali.html` alongside `cards_gali.pdf`.
+occasion — e.g. `cards_shira.html` alongside `cards_shira.pdf`.
 
 ## 4. Render the PDF
 
 ```bash
-python scripts/html_to_pdf.py cards_gali.html cards_gali.pdf
+python scripts/html_to_pdf.py cards_shira.html cards_shira.pdf
 ```
 
 The script drives headless Chrome or Edge, prints A4 with backgrounds and no browser header or

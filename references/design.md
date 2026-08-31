@@ -102,7 +102,7 @@ Change at least three of these between cards, so that a difference in wording is
 
 - the palette
 - which motifs appear, and in which corners
-- the title wording (`יום הולדת שמח, גלי!` vs `מזל טוב, גלי!` vs `לגלי היקרה`)
+- the title wording (`יום הולדת שמח, שירה!` vs `מזל טוב, שירה!` vs `לשירה היקרה`)
 - the ornament between body and signature — swap `.rule` for a small inline SVG, or drop it
 - title size, or whether the greeting is three short lines or two longer ones
 

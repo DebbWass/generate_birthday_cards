@@ -3,7 +3,7 @@
 A [Claude Code](https://claude.com/claude-code) skill that turns one plain sentence into printable,
 individually designed greeting cards — delivered as a print-ready A4 PDF.
 
-> *"2 ברכות לגלי בת 4, מגבע ומאופיר. הן חברות מהצהרון, לא חברות הכי טובות."*
+> *"2 ברכות לשירה בת 4, ממאיה ומרוני. הן חברות מהצהרון, לא חברות הכי טובות."*
 
 …produces one A4 sheet with two cards that differ in wording **and** in design, in Hebrew, pitched
 at a 4-year-old, warm but not intimate — with no follow-up questions.
@@ -61,8 +61,8 @@ when there isn't.
 Just describe what you want:
 
 ```
-ברכת יום הולדת לילדה בת 5 מנועה ותמר, שתי חברות מהגן
-4 thank-you cards in English for Yael's class, from the parents
+ברכת יום הולדת לילדה בת 5 מדנה ומיעלי, שתי חברות מהגן
+4 thank-you cards in English for our teacher, from the whole class
 ברכה לסבתא בת 80 בערבית, מכל הנכדים
 ```
 
