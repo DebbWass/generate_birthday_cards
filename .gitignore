@@ -1,0 +1,13 @@
+# generated card output
+cards_*.html
+cards_*.pdf
+*.pdf
+
+# local scratch
+_preview*.html
+__pycache__/
+*.pyc
+
+# os
+Thumbs.db
+.DS_Store

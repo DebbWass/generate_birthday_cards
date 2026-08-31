@@ -1,0 +1,157 @@
+<!doctype html>
+<!--
+  A4 greeting-card sheet template.
+  Copy this file into the working folder, then edit:
+    1. <html dir> and the .sheet font stack  -> match the greeting language
+    2. <body class="layout-N">               -> N = cards per page (1,2,3,4,6)
+    3. each <section class="card">           -> palette vars + text + motifs
+  Render with:  python scripts/html_to_pdf.py cards.html cards.pdf
+-->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>כרטיסי ברכה</title>
+<!-- Optional web fonts: render fine without network, falls back to system fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+
+  html, body { margin: 0; padding: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .sheet {
+    width: 210mm; height: 297mm;
+    padding: 10mm;                 /* safe print margin: nothing important outside it */
+    display: grid;
+    gap: 6mm;
+    background: #fff;
+    /* Font stack order matters: language-specific face first, system Unicode faces after. */
+    font-family: "Heebo", "Fredoka", "Segoe UI", "Arial", "Noto Sans", sans-serif;
+  }
+
+  /* ---- layouts: how many cards share one A4 sheet ---- */
+  body.layout-1 .sheet { grid-template-rows: 1fr; }
+  body.layout-2 .sheet { grid-template-rows: 1fr 1fr; }
+  body.layout-3 .sheet { grid-template-rows: 1fr 1fr 1fr; }
+  body.layout-4 .sheet { grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr; }
+  body.layout-6 .sheet { grid-template-rows: 1fr 1fr 1fr; grid-template-columns: 1fr 1fr; }
+
+  /* ---- the card ---- */
+  .card {
+    position: relative;
+    overflow: hidden;
+    border: 1px dashed #c9c9c9;    /* gentle cut guide */
+    border-radius: 4mm;
+    background: var(--bg, #fffdf7);
+    color: var(--ink, #3a3a4a);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12mm 14mm;
+    gap: 3mm;
+  }
+
+  /* decorative layer sits behind the text and never crowds it */
+  .deco { position: absolute; inset: 0; pointer-events: none; }
+  .deco > * { position: absolute; }
+
+  .title {
+    font-size: var(--title-size, 22pt);
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--accent, #e8746b);
+    margin: 0;
+  }
+  .body {
+    font-size: var(--body-size, 13pt);
+    font-weight: 400;
+    line-height: 1.75;
+    margin: 0;
+    max-width: 88%;
+    white-space: pre-line;         /* newlines in the text become line breaks */
+  }
+  .sign {
+    font-size: var(--sign-size, 12pt);
+    font-weight: 700;
+    color: var(--accent2, #6f9e8f);
+    margin: 0;
+  }
+  .rule {                          /* small ornament between body and signature */
+    width: 26mm; height: 0;
+    border-top: 2px dotted var(--accent2, #6f9e8f);
+    opacity: .6;
+  }
+
+  /* tighter type when many cards share the sheet */
+  body.layout-4 .card, body.layout-6 .card { padding: 8mm 9mm; gap: 2mm; }
+  body.layout-4 .title, body.layout-6 .title { font-size: 16pt; }
+  body.layout-4 .body, body.layout-6 .body { font-size: 10.5pt; line-height: 1.6; }
+  body.layout-4 .sign, body.layout-6 .sign { font-size: 9.5pt; }
+</style>
+</head>
+
+<body class="layout-2">
+<div class="sheet">
+
+  <!-- ============ CARD 1 ============ -->
+  <section class="card" style="--bg:#fff7f2; --ink:#4a3f44; --accent:#e8746b; --accent2:#6f9e8f;">
+    <div class="deco">
+      <!-- balloons, top-left corner -->
+      <svg style="top:6mm; inset-inline-start:7mm;" width="112" height="120" viewBox="0 0 112 120" fill="none">
+        <ellipse cx="30" cy="32" rx="20" ry="25" fill="#f7b7ae"/>
+        <ellipse cx="70" cy="24" rx="16" ry="20" fill="#ffd9a0"/>
+        <path d="M30 57c4 12-6 20-2 34" stroke="#c9b8a8" stroke-width="1.6" fill="none"/>
+        <path d="M70 44c-3 12 5 20 1 32" stroke="#c9b8a8" stroke-width="1.6" fill="none"/>
+      </svg>
+      <!-- confetti, bottom-right corner -->
+      <svg style="bottom:9mm; inset-inline-end:9mm;" width="110" height="80" viewBox="0 0 110 80" fill="none">
+        <circle cx="16" cy="60" r="4" fill="#f7b7ae"/>
+        <circle cx="46" cy="70" r="3" fill="#a8cfc4"/>
+        <circle cx="86" cy="52" r="4.5" fill="#ffd9a0"/>
+        <rect x="62" y="64" width="7" height="7" rx="1.5" fill="#cdb8e6" transform="rotate(20 62 64)"/>
+        <path d="M96 72l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#f7d1a0"/>
+      </svg>
+    </div>
+
+    <h1 class="title">יום הולדת שמח, גלי!</h1>
+    <p class="body">מזל טוב ליום ההולדת הרביעי שלך!
+שיהיה לך יום מלא בצחוקים, במשחקים ובעוגה טעימה.
+כיף לי להיות איתך בצהרון.</p>
+    <div class="rule"></div>
+    <p class="sign">באהבה, גבע 🎈</p>
+  </section>
+
+  <!-- ============ CARD 2 (different palette + different motifs) ============ -->
+  <section class="card" style="--bg:#f4f9f7; --ink:#3d4a46; --accent:#5f9ea0; --accent2:#e0a37a;">
+    <div class="deco">
+      <svg style="top:7mm; inset-inline-end:8mm;" width="110" height="96" viewBox="0 0 110 96" fill="none">
+        <!-- cake with candles -->
+        <rect x="26" y="46" width="60" height="30" rx="6" fill="#ffe3c9"/>
+        <rect x="26" y="46" width="60" height="10" rx="5" fill="#f7b7ae"/>
+        <rect x="46" y="28" width="3" height="16" rx="1.5" fill="#a8cfc4"/>
+        <rect x="63" y="28" width="3" height="16" rx="1.5" fill="#cdb8e6"/>
+        <circle cx="47.5" cy="25" r="3.4" fill="#ffcf5c"/>
+        <circle cx="64.5" cy="25" r="3.4" fill="#ffcf5c"/>
+      </svg>
+      <svg style="bottom:9mm; inset-inline-start:9mm;" width="96" height="70" viewBox="0 0 96 70" fill="none">
+        <path d="M20 40l3.4 7 7.6 1.1-5.5 5.4 1.3 7.5L20 57.5 13.2 61l1.3-7.5L9 48.1l7.6-1.1z" fill="#ffd9a0"/>
+        <circle cx="52" cy="52" r="3.5" fill="#a8cfc4"/>
+        <circle cx="72" cy="42" r="4" fill="#f7b7ae"/>
+      </svg>
+    </div>
+
+    <h1 class="title">מזל טוב, גלי!</h1>
+    <p class="body">בת ארבע — איזה יופי!
+שתהיה לך שנה שמחה, עם הרבה חברים,
+משחקים חדשים והפתעות קטנות.</p>
+    <div class="rule"></div>
+    <p class="sign">מאופיר 🎂</p>
+  </section>
+
+</div>
+</body>
+</html>
